@@ -1,0 +1,871 @@
+:root {
+    --primary: #507542;      /* Hijau Utama */
+    --primary-dark: #3f5e33;  /* Hijau Gelap untuk Hover/Gradien */
+    --navbar-bg: #1e2f23;    /* Hijau Sangat Gelap (Navy/Forest Green) untuk Navbar */
+    --accent: #838F58;        /* Hijau Aksen */
+    --bg-main: #F8F9FA;      /* Latar Belakang Baru (Off-White Bersih, Menggantikan Pink) */
+    --card-bg: #ffffff;
+    --text-main: #1f2937;    /* Teks Gelap Modern */
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;  /* Warna Garis Batas Halus */
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;            /* Ubah dari height: 100% jadi min-height: 100% */
+    padding: 0;
+    margin: 0;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    overflow-x: hidden;
+    overflow-y: auto !important;  /* Paksa agar scrollbar vertikal aktif */
+    scroll-behavior: smooth;      /* Tambahkan efek scroll halus */
+}
+
+/* ========================================================
+   --- 1. TOP NAVBAR (100% CENTER DI LAPTOP & RESPONSIF DI HP) --- 
+======================================================== */
+.top-navbar {
+    position: sticky;
+    top: 0;
+    background-color: var(--navbar-bg);
+    color: #ffffff;
+    padding: 14px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    z-index: 9999;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Memaksa elemen kiri menempel di ujung kiri */
+.navbar-left {
+    justify-self: start !important;
+}
+
+/* Mengunci menu navigasi tepat di titik tengah absolut layar monitor */
+.navbar-nav {
+    position: absolute !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    display: flex !important;
+    gap: 28px;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none;
+    align-items: center;
+}
+
+/* Memaksa label KKN menempel di ujung kanan */
+.navbar-right, .navbar-brand {
+    justify-self: end !important;
+}
+
+.navbar-brand {
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.navbar-brand i {
+    color: #a3e635; /* Aksen hijau cerah pada ikon */
+    font-size: 22px;
+}
+
+.navbar-brand strong {
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.navbar-menu {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar-menu a {
+    color: #ffffff !important; /* Diubah menjadi putih terang mutlak */
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;           /* Dipertebal sedikit agar lebih jelas */
+    opacity: 0.85;              /* Transparansi halus saat belum dipilih */
+    transition: all 0.2s ease;
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
+}
+
+.navbar-menu a:hover,
+.navbar-menu a.active {
+    color: #ffffff !important; /* Tetap putih terang saat aktif atau di-hover */
+    opacity: 1;                /* Opacity penuh 100% */
+    border-bottom: 2px solid #ffffff !important; /* Garis bawah juga putih */
+}
+
+/* Badge KKN di pojok kanan */
+.badge-kkn {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    white-space: nowrap;
+}
+
+/* --- 2. HERO BANNER SILUET --- */
+.hero-banner {
+    position: relative;
+    width: 100%;
+    min-height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+    color: white;
+    /* OVERLAY WARNA HIERARKI + GANTI URL GAMBAR SILUET DI BAWAH INI */
+    background: linear-gradient(180deg, rgba(30, 47, 35, 0.85) 0%, rgba(80, 117, 66, 0.9) 100%),
+                url('../images/siluet-dusun.png'); 
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    margin-bottom: 24px;
+}
+
+.hero-content {
+    max-width: 750px;
+    z-index: 2;
+}
+
+.hero-banner h1 {
+    margin: 0 0 12px 0;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #ffffff !important; /* Diubah menjadi putih terang mutlak */
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.hero-banner p {
+    margin: 0 auto;
+    color: #ffffff !important; /* Diubah menjadi putih terang mutlak */
+    font-size: 15px;
+    line-height: 1.6;
+    font-weight: 400;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+/* --- 3. MAIN LAYOUT (DESKTOP) --- */
+.main-container {
+    display: flex;
+    gap: 24px;
+    padding: 0 32px 40px 32px;
+    max-width: 1440px;
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+}
+
+/* SIDEBAR KIRI */
+.sidebar {
+    flex: 0 0 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.btn-close-sidebar {
+    display: none;
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.card h3 {
+    margin: 0 0 16px 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.card h3 i {
+    color: var(--primary);
+}
+
+.info-card h4 {
+    margin: 0 0 8px 0;
+    font-size: 14px;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.info-card p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+/* TOGGLE SWITCHES */
+.layer-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f8fafc;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    transition: all 0.2s;
+}
+
+.layer-item:hover {
+    border-color: #cbd5e1;
+    background: #f1f5f9;
+}
+
+.layer-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.layer-label i {
+    font-size: 15px;
+    color: var(--primary);
+    width: 20px;
+    text-align: center;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 42px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #cbd5e1;
+    transition: .3s;
+    border-radius: 20px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .3s;
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
+
+input:checked + .slider {
+    background-color: var(--primary);
+}
+
+input:checked + .slider:before {
+    transform: translateX(20px);
+}
+
+/* --- 4. MAP AREA KANAN --- */
+.map-wrapper {
+    flex: 1;
+    position: relative;
+    background: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    height: 85vh;         /* Diperbesar dari 70vh menjadi 85vh (85% tinggi layar) */
+    min-height: 700px;    /* Diperbesar agar petanya selalu luas dan jelas */
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+    outline: none !important;
+}
+
+/* --- KONTROL LEAFLET --- */
+.leaflet-control-zoom, .leaflet-control-locate-btn, .leaflet-control-panel-btn, .leaflet-control-clear-route-btn {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1) !important;
+    border-radius: 10px !important;
+    overflow: hidden;
+    border: 1px solid var(--border-color) !important;
+    margin-bottom: 10px !important;
+}
+
+.leaflet-control-zoom a, .leaflet-control-locate-btn a, .leaflet-control-panel-btn a, .leaflet-control-clear-route-btn a {
+    width: 36px !important;
+    height: 36px !important;
+    line-height: 36px !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px !important;
+    color: var(--primary) !important;
+    background-color: #ffffff !important;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.leaflet-control-zoom a:hover, .leaflet-control-locate-btn a:hover, .leaflet-control-panel-btn a:hover, .leaflet-control-clear-route-btn a:hover {
+    background-color: #f1f5f9 !important;
+    color: var(--primary-dark) !important;
+}
+
+.leaflet-control-clear-route-btn a {
+    color: #ef4444 !important;
+}
+.leaflet-control-clear-route-btn a:hover {
+    background-color: #fef2f2 !important;
+    color: #dc2626 !important;
+}
+
+.leaflet-control-zoom-in {
+    border-bottom: 1px solid var(--border-color) !important;
+}
+
+.leaflet-bar {
+    border: none !important;
+}
+
+.leaflet-control-panel-btn {
+    display: none !important;
+}
+
+.leaflet-control-clear-route-btn {
+    display: none;
+}
+
+/* STYLING TOMBOL RUTE DI DALAM POPUP */
+.btn-route {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px 12px;
+    background-color: var(--primary);
+    color: #ffffff !important;
+    border: none;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-route:hover {
+    background-color: var(--primary-dark);
+}
+
+/* ROUTING MACHINE PANEL */
+.leaflet-routing-container {
+    background-color: white !important;
+    padding: 14px !important;
+    border-radius: 12px !important;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1) !important;
+    max-width: 280px !important;
+    font-size: 12px !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+.leaflet-routing-container.leaflet-routing-collapsed {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+    padding: 0 !important;
+    margin: 10px !important;
+    background-color: #ffffff !important;
+    border-radius: 10px !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1) !important;
+}
+
+.btn-external-clear {
+    display: none !important;
+}
+
+/* --- 5. MEDIA QUERIES (HP & TABLET) --- */
+@media (max-width: 900px) {
+    .top-navbar {
+        padding: 12px 16px;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .navbar-menu {
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero-banner {
+        min-height: 200px;
+        padding: 24px 16px;
+    }
+
+    .hero-banner h1 {
+        font-size: 24px;
+    }
+
+    .main-container {
+        padding: 0 16px 24px 16px;
+        display: block;
+    }
+
+    .map-wrapper {
+        height: 75vh;
+        min-height: 450px;
+        width: 100%;
+    }
+
+    .leaflet-control-panel-btn {
+        display: block !important;
+    }
+
+    /* SIDEBAR DI HP JADI POPUP OVERLAY KETIKA DIKLIK */
+    .sidebar {
+        display: none;
+        position: absolute;
+        top: 10px;
+        left: 26px;
+        width: 280px;
+        z-index: 1001;
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        max-height: 70vh;
+        overflow-y: auto;
+        padding: 14px;
+        gap: 12px;
+        border: 1px solid var(--border-color);
+    }
+
+    .sidebar.active {
+        display: flex;
+    }
+
+    .btn-close-sidebar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        align-self: flex-end;
+        background: #f1f5f9;
+        color: #64748b;
+        border: none;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        font-size: 14px;
+        cursor: pointer;
+        margin-bottom: -4px;
+    }
+
+    .btn-close-sidebar:hover {
+        background: #fee2e2;
+        color: #ef4444;
+    }
+
+    .sidebar .card {
+        border: none;
+        box-shadow: none;
+        padding: 6px;
+    }
+
+    .sidebar .btn-action {
+        width: 100%;
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .top-navbar {
+        padding: 12px 16px;
+    }
+    
+    .navbar-nav {
+        position: relative !important;
+        left: auto !important;
+        transform: none !important;
+        gap: 16px;
+        font-size: 14px;
+    }
+
+    .badge-kkn {
+        padding: 4px 10px;
+        font-size: 11px;
+    }
+}
+
+/* ========================================================
+   --- 6. STYLING KHUSUS HALAMAN PROFIL (NEW UPDATE) --- 
+======================================================== */
+
+.profile-layout {
+    display: grid !important;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 24px;
+    align-items: start;
+}
+
+/* KARTU IDENTITAS KIRI */
+.profile-main-card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.profile-logos-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    padding: 10px 0;
+}
+
+.logo-box {
+    width: 120px;
+    height: 120px;
+    background: #f8fafc;
+    border: 2px solid var(--border-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+}
+
+.logo-box:hover {
+    transform: scale(1.05);
+    border-color: var(--primary);
+}
+
+.logo-box img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.profile-info-content {
+    text-align: center;
+}
+.profile-info-content h2 {
+    margin: 0 0 8px 0;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.badge-location {
+    display: inline-block;
+    background: #f1f5f9;
+    color: #334155;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid #cbd5e1;
+}
+
+.badge-location i {
+    color: #ef4444;
+    margin-right: 6px;
+}
+
+.divider {
+    border: none;
+    border-top: 1px solid var(--border-color);
+    margin: 20px 0;
+}
+
+.profile-table {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+    background: #f8fafc;
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+.profile-table .row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13.5px;
+    border-bottom: 1px dashed #e2e8f0;
+    padding-bottom: 8px;
+}
+
+.profile-table .row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.profile-table .label {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.profile-table .val {
+    font-weight: 700;
+    color: var(--text-main);
+    text-align: right;
+}
+
+/* KARTU DAFTAR ANGGOTA KANAN */
+.members-card h3 {
+    margin-bottom: 16px !important;
+}
+
+.members-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.member-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #f8fafc;
+    border: 1px solid var(--border-color);
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+    transition: all 0.2s ease;
+}
+
+.member-item:hover {
+    background: #ffffff;
+    border-color: var(--primary);
+    transform: translateX(4px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.member-item .num {
+    background: var(--primary);
+    color: white;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+/* RESPONSIVE UNTUK HP & TABLET */
+@media (max-width: 900px) {
+    .profile-layout {
+        grid-template-columns: 1fr !important;
+    }
+    
+    .profile-table .row {
+        flex-direction: column;
+        gap: 4px;
+    }
+    
+    .profile-table .val {
+        text-align: left;
+    }
+}
+
+/* ========================================================
+   --- 7. STYLING MARKER PETA (IKON PAS & ADA SPASI PUTIH) --- 
+======================================================== */
+
+.leaflet-marker-icon:not(.leaflet-div-icon) {
+    background-color: #ffffff !important;
+    border-radius: 50% !important;
+    
+    /* Wajib border-box agar ukuran total piksel TIDAK BERUBAH dari data asli QGIS (anti-kabur/anti-geser) */
+    box-sizing: border-box !important;
+    border: none !important;
+    
+    /* INI KUNCINYA: Memberi spasi ke dalam sebesar 4px agar ikon hitam mengecil di tengah lingkaran putih */
+    padding: 4px !important; 
+    
+    /* Garis hijau & bayangan luar */
+    box-shadow: 0 0 0 2px var(--primary), 0 3px 6px rgba(0, 0, 0, 0.3) !important;
+    
+    transition: box-shadow 0.2s ease !important;
+    cursor: pointer !important;
+}
+
+/* Saat disentuh mouse (hover), posisi & ukuran ikon TETAP ANTENG, hanya cahaya hijau (glow)-nya yang menyala */
+.leaflet-marker-icon:not(.leaflet-div-icon):hover {
+    box-shadow: 0 0 0 2.5px #2f4726, 
+                0 0 14px rgba(80, 117, 66, 0.85), 
+                0 4px 8px rgba(0, 0, 0, 0.4) !important;
+    z-index: 10000 !important;
+}
+
+/* ========================================================
+   --- 8. PENGHANCUR TITIK LINGKARAN DI TENGAH IKON --- 
+======================================================== */
+
+/* 1. Membunuh SEMUA elemen <circle> SVG yang ada di dalam kotak marker poin lokasi */
+.leaflet-marker-pane circle,
+.leaflet-marker-pane path[d*="A"] {
+    display: none !important;
+    opacity: 0 !important;
+    stroke: none !important;
+    fill: none !important;
+}
+
+/* 2. Mematikan layer titik kedua dari hasil ekspor multi-style-layer.js */
+.leaflet-marker-icon circle,
+svg.leaflet-marker-icon circle {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+/* 3. Kalau titiknya berupa div-icon kecil dari qgis2web, kita sembunyikan yang ukurannya mini */
+.leaflet-marker-icon.leaflet-div-icon {
+    background: transparent !important;
+    border: none !important;
+}
+
+/* ========================================================
+   --- 9. LEGENDA PETA (POJOK KANAN BAWAH) --- 
+======================================================== */
+
+.info.legend {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 12px 16px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+    color: #2b3823;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    line-height: 20px;
+    max-height: 320px;
+    overflow-y: auto;
+    z-index: 1000;
+    transition: all 0.3s ease;
+    min-width: 170px;
+}
+
+.info.legend h4 {
+    margin: 0 0 10px 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--primary);
+    border-bottom: 1.5px solid #e2e8f0;
+    padding-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 7px;
+    font-weight: 500;
+}
+
+.legend-item:last-child {
+    margin-bottom: 0;
+}
+
+.legend-icon {
+    width: 22px;
+    height: 22px;
+    margin-right: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.legend-icon img {
+    width: 20px;
+    height: 20px;
+    background: #fff;
+    border: 1px solid var(--primary);
+    border-radius: 50%;
+    padding: 2px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+/* Garis Simbol Legenda */
+.legend-line {
+    width: 20px;
+    height: 4px;
+    margin-right: 10px;
+    border-radius: 2px;
+    flex-shrink: 0;
+}
+
+/* Fitur Minimize (Lipat) Legenda */
+.info.legend.minimized {
+    padding: 8px 14px;
+    min-width: auto;
+}
+
+.info.legend.minimized .legend-content {
+    display: none;
+}
+
+.info.legend.minimized h4 {
+    margin: 0;
+    border-bottom: none;
+    padding-bottom: 0;
+}
