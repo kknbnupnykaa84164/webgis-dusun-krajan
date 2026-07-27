@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+
+    <!-- GOOGLE FONTS (INTER) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- LEAFLET & QGIS2WEB CSS -->
+    <link rel="stylesheet" href="css/leaflet.css">
+    <link rel="stylesheet" href="css/L.Control.Layers.Tree.css">
+    <link rel="stylesheet" href="css/L.Control.Locate.min.css">
+    <link rel="stylesheet" href="css/qgis2web.css">
+    <link rel="stylesheet" href="css/fontawesome-all.min.css">
+    <link rel="stylesheet" href="css/leaflet.photon.css">
+
+    <!-- CSS KUSTOM -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- LEAFLET ROUTING MACHINE -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.css">
+
+    <title>Sistem Informasi Geografis Dusun Krajan</title>
+</head>
+
+<body>
+
+    <!-- 1. TOP NAVBAR -->
+    <header class="top-navbar">
+        <div class="navbar-brand">
+            <i class="fas fa-map-marked-alt"></i>
+        </div>
+        
+        <nav class="navbar-menu">
+            <a href="index.html" class="active">Peta Interaktif</a>
+            <a href="profil.html">Profil</a>
+        </nav>
+        
+        <div class="navbar-badge">
+        </div>
+    </header>
+
+<!-- 2. HERO BANNER -->
+    <section class="hero-banner">
+        <div class="hero-content">
+            <!-- Sub-judul kecil yang membuat tampilan terlihat resmi dan rapi -->
+            <span style="display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: 2px; color: #d9f99d; text-transform: uppercase; margin-bottom: 12px; background: rgba(0, 0, 0, 0.2); padding: 6px 14px; border-radius: 20px; backdrop-filter: blur(4px);">
+                Sistem Informasi Geografis & Pemetaan
+            </span>
+            
+            <!-- Judul Utama -->
+            <h1 style="margin-bottom: 14px; font-size: 32px; font-weight: 800; letter-spacing: 0.5px; text-shadow: 0 2px 8px rgba(0,0,0,0.3);">
+                PETA ADMINISTRASI DUSUN KRAJAN
+            </h1>
+            
+            <!-- Deskripsi Profesional dengan sebutan hierarki wilayah lengkap -->
+            <p style="margin-bottom: 24px; font-size: 16px; line-height: 1.6; max-width: 720px; margin-left: auto; margin-right: auto; color: #f1f5f9; text-shadow: 0 1px 4px rgba(0,0,0,0.3);">
+                Visualisasi spasial interaktif batas administrasi wilayah, pembagian Rukun Tetangga (RT), serta persebaran fasilitas publik dan potensi lokal di <strong>Dusun Krajan, Desa Jamuskauman, Kecamatan Ngluwar</strong>.
+            </p>
+            
+            <!-- Tombol Buka Peta -->
+            <a href="#peta" style="display: inline-block; background: #507542; color: #ffffff; padding: 12px 28px; border-radius: 25px; text-decoration: none; font-weight: 600; font-size: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.25); transition: all 0.2s ease; border: 1px solid rgba(255,255,255,0.15);">
+                <i class="fas fa-chevron-down" style="margin-right: 8px;"></i> Buka Peta Interaktif
+            </a>
+        </div>
+    </section>
+
+    <!-- 3. MAIN KONTEN (SIDEBAR & PETA) -->
+    <main class="main-container" id="peta">
+
+        <!-- Sidebar Panel Kiri -->
+        <aside class="sidebar" id="sidebar-panel">
+
+            <button class="btn-close-sidebar" onclick="closeSidebar()" title="Tutup Menu">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <!-- Tombol Aksi Utama -->
+            <button class="btn-action" onclick="locateUser()">
+                <i class="fas fa-crosshairs"></i>
+                Izinkan Akses Lokasi Saya
+            </button>
+
+            <button id="btn-cancel-route-external" class="btn-external-clear" onclick="clearRoute()">
+                <i class="fas fa-times-circle"></i>
+                Batalkan Rute
+            </button>
+
+            <!-- Card Kontrol Layer & Basemap -->
+            <div class="card">
+                <h3>
+                    <i class="fas fa-sliders-h"></i>
+                    Basemap
+                </h3>
+
+                <div class="layer-item">
+                    <div class="layer-label">
+                        <i class="fas fa-map"></i>
+                        OSM
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="toggle-osm" checked onchange="toggleLayer('osm',this.checked)">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="layer-item">
+                    <div class="layer-label">
+                        <i class="fas fa-globe"></i>
+                        Esri Satelit
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="toggle-satelit" onchange="toggleLayer('satelit',this.checked)">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <h3 style="margin-top:20px;">
+                    <i class="fas fa-layer-group"></i>
+                    Layer Data
+                </h3>
+
+                <!-- TOMBOL BARU: FOKUS AREA (MASKING) -->
+                <div class="layer-item">
+                    <div class="layer-label">
+                        <i class="fas fa-adjust" style="color: #64748b;"></i>
+                        Batas Desa
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="toggle-masking" checked onchange="toggleLayer('masking',this.checked)">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="layer-item">
+                    <div class="layer-label">
+                        <i class="fas fa-th-large" style="color: #3a506b;"></i>
+                        Batas RT
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="toggle-rt" checked onchange="toggleLayer('rt',this.checked)">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="layer-item">
+                    <div class="layer-label">
+                        <i class="fas fa-map-marker-alt" style="color: #2b7a78;"></i>
+                        Point Lokasi
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="toggle-lokasi" checked onchange="toggleLayer('lokasi',this.checked)">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Card Informasi Tambahan (Opsional ala referensi) -->
+            <div class="card info-card">
+                <h4><i class="fas fa-info-circle"></i> Informasi WebGIS</h4>
+                <p>Gunakan tombol switch di atas untuk mengaktifkan atau menyembunyikan layer data pada peta. Klik titik lokasi pada peta untuk melihat detail fasilitas umum.</p>
+            </div>
+
+        </aside>
+
+        <!-- Peta Leaflet Kanan -->
+        <section class="map-wrapper">
+            <div id="map"></div>
+        </section>
+
+    </main>
+
+    <!-- Library -->
+    <script src="js/qgis2web_expressions.js"></script>
+    <script src="js/leaflet.js"></script>
+    <script src="js/L.Control.Layers.Tree.min.js"></script>
+    <script src="js/L.Control.Locate.min.js"></script>
+    <script src="js/multi-style-layer.js"></script>
+    <script src="js/leaflet.rotatedMarker.js"></script>
+    <script src="js/leaflet.pattern.js"></script>
+    <script src="js/Autolinker.min.js"></script>
+    <script src="js/rbush.min.js"></script>
+    <script src="js/labelgun.min.js"></script>
+    <script src="js/labels.js"></script>
+    <script src="js/leaflet.photon.js"></script>
+
+    <!-- Routing Machine -->
+    <script src="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.js"></script>
+
+    <!-- Data -->
+    <script src="data/BatasDesaKrajanOpacity0_1.js"></script>
+    <script src="data/BatasRT_2.js"></script>
+    <script src="data/Lokasi_3.js"></script>
+
+    <!-- Script Utama -->
+    <script src="js/app.js"></script>
+
+</body>
+</html>
